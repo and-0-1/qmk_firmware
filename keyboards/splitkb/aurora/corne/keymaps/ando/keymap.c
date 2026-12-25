@@ -21,6 +21,15 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     return true;
 }
 
+bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case LSFT_T(KC_F):
+        case RSFT_T(KC_J):
+            return true;
+    }
+    return false;
+}
+
 const uint16_t PROGMEM jk_combo[]       = {RSFT_T(KC_J), RCTL_T(KC_K), COMBO_END};
 const uint16_t PROGMEM to_media_combo[] = {LT(_NUMB, KC_RGHT), OSL(_SYMB), COMBO_END};
 const uint16_t PROGMEM to_base_combo[]  = {NO_OP_LEFT, NO_OP_RIGHT, COMBO_END};
